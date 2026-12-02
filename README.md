@@ -41,4 +41,4 @@ Mostra todas as mensagens do `vcan0`, pode ser iniciado de qualquer pasta
 
 ### Injection
 
-Script simples de injection que pode ser iniciado de qualquer pasta, o script injeta mensagens diretamente no `vcan1`. Pode ser usado junto com o gateway que vai bloquear qualquer ataque que passe de 50 mensagens por segundo no `vcan1` ou que tenha ID especifico. Esse script esta injetando mensagens com ID=0x600 que é o ID do acelerador.
+Script simples de injection que pode ser iniciado de qualquer pasta, o script injeta mensagens diretamente no `vcan1`. Pode ser usado junto com o gateway que vai bloquear qualquer ataque que passe de 50 mensagens por segundo no `vcan1` ou que tenha ID especifico. Esse script esta injetando mensagens com `ID=0x600` que é o ID do acelerador.
