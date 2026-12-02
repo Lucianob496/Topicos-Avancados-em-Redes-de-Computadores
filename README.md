@@ -1,0 +1,44 @@
+# Experimentos no YES, CARLA CAN
+
+## Gateway
+Com o YES, CARLA CAN ja funcionando, basta colocar dentro da pasta raiz os arquivos `experimento_gateway.sh` e `gateway.py` e na hora de rodar em vez de rodar com `1_up_environment.sh`, roda atraves do `experimento_gateway.sh`. o gateway fica entre o `vcan0` e `vcan1` (qualquer ataque direcionado ao `vcan1` vai passar no gateway)
+
+Para o gateway bloquear ataques que passem de 50 mensagens por segundo, basta rodar
+```bash
+./experimento_gateway.sh
+```
+Para bloquear messagens a partir do ID exato (ID do hand brake no exemplo)
+
+```bash
+./experimento_gateway.sh --mode custom --blocked 0x604
+```
+Com o gateway configurado para bloquear as mensagens de hand brake, você pode rodar o proprio modulo de spoofing de hand brake encontrado na pagina do YES, CARLA CAN. Tambem pode ser utilizado o script de  [injection](#Injection)
+
+```bash
+conda run --no-capture-output -n n4s_env python3 cyberattacks_module.py --feature hand_brake --period 0.001
+```
+
+O arquivo `grafico.py` gera um grafico em tempo real por 15 segundos do comportamento do `vcan0` e `vcan1` em relação ao ataque de spoofing de hand brake e salva em um arquivo
+
+## Man-in-the-Middle
+
+O experimento do Man-in-the-Middle funciona da mesma forma, basta colocar dentro da pasta raiz do yes-carla-can os arquivos `experimento_mitm.sh` e `mitm.py`, em um terminal iniciar o simulador com
+```bash
+./experimento_mitm.sh
+```
+Este script cria os barramentos `vcan0` para o condutor, `vcan2` para o carro e insere o script `mitm.py` no meio.
+
+Em outro terminal
+```bash
+python3 mitm.py
+```
+Agora é só aperta ENTER no terminal onde esta rodando o `mitm.py` para ativar o modo ativo transformando o payload das mensagens de freio (0x601 e 0x604) em zeros e mantendo os IDs originais
+
+
+### Sniffing
+
+Mostra todas as mensagens do `vcan0`, pode ser iniciado de qualquer pasta
+
+### Injection
+
+Script simples de injection que pode ser alterado para injetar mensagens diretamente no `vcan1`. Podendo ser usado junto com o gateway que vai bloquear qualquer mensagem que passe de 50 mensagens por segundo no `vcan1` ou que tenha ID especifico
