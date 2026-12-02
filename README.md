@@ -26,13 +26,13 @@ O experimento do Man-in-the-Middle funciona da mesma forma, basta colocar dentro
 ```bash
 ./experimento_mitm.sh
 ```
-Este script cria os barramentos `vcan0` para o condutor, `vcan2` para o carro e insere o script `mitm.py` no meio.
+Este script cria os barramentos `vcan0` para o condutor, `vcan2` para o carro.
 
 Em outro terminal
 ```bash
 python3 mitm.py
 ```
-Agora é só aperta ENTER no terminal onde esta rodando o `mitm.py` para ativar o modo ativo transformando o payload das mensagens de freio (0x601 e 0x604) em zeros e mantendo os IDs originais
+Esse script cria a ponte entre o `vcan0` e `vcan2`, agora o carro consegue se mover, apertando ENTER no terminal onde esta rodando o `mitm.py` ativa o modo ativo do MitM que reescreve o payload das mensagens de freio (0x601 e 0x604) em zeros e mantendo os IDs originais
 
 
 ### Sniffing
@@ -41,4 +41,4 @@ Mostra todas as mensagens do `vcan0`, pode ser iniciado de qualquer pasta
 
 ### Injection
 
-Script simples de injection que pode ser alterado para injetar mensagens diretamente no `vcan1`. Podendo ser usado junto com o gateway que vai bloquear qualquer mensagem que passe de 50 mensagens por segundo no `vcan1` ou que tenha ID especifico
+Script simples de injection que pode ser iniciado de qualquer pasta, que injeta mensagens diretamente no `vcan1`. Podendo ser usado junto com o gateway que vai bloquear qualquer mensagem que passe de 50 mensagens por segundo no `vcan1` ou que tenha ID especifico
