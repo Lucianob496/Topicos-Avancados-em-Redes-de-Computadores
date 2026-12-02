@@ -43,9 +43,11 @@ def compute_rate(frames, arb_id=None, bin_size=WINDOW):
         if arb_id is not None and aid != arb_id:
             continue
         bins[int((ts - t0) / bin_size)] += 1
+        
     xs = sorted(bins)
+    xs_seconds = [b * bin_size for b in xs]
     ys = [bins[b] / bin_size for b in xs]
-    return xs, ys
+    return xs_seconds, ys
 
 
 def main(target_id_hex: str = "604", duration: float = 15.0):

@@ -5,7 +5,10 @@
 #
 # Lê de um barramento de entrada e reencaminha para um barramento de saída
 # apenas as mensagens que passam nas políticas.
-
+#
+# Uso típico (com vcan2 criado previamente):
+#   sudo ip link add dev vcan2 type vcan && sudo ip link set up vcan2
+#   python gateway.py --in vcan0 --out vcan2 --max-rate 50
 
 import argparse
 import time

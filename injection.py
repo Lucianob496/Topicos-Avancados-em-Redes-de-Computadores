@@ -12,3 +12,4 @@ while True:
     bus.send(attack)
     contador += 1
     print(f"\rMensagens enviadas: {contador} vezes", end="", flush=True)
+    
