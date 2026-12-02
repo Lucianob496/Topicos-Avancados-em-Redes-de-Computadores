@@ -12,7 +12,7 @@ Para bloquear messagens a partir do ID exato (ID do hand brake no exemplo)
 ```bash
 ./experimento_gateway.sh --mode custom --blocked 0x604
 ```
-Com o gateway configurado para bloquear as mensagens de hand brake, você pode rodar o proprio modulo de spoofing de hand brake encontrado na pagina do YES, CARLA CAN. Tambem pode ser utilizado o script de  [injection](#Injection)
+Com o gateway configurado para bloquear as mensagens de hand brake, você pode rodar o proprio modulo de spoofing de hand brake encontrado na pagina do git do YES, CARLA CAN.
 
 ```bash
 conda run --no-capture-output -n n4s_env python3 cyberattacks_module.py --feature hand_brake --period 0.001
