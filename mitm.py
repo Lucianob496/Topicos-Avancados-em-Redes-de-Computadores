@@ -53,7 +53,7 @@ class MitmGateway:
                 input() 
                 self.attack_active = not self.attack_active
                 if self.attack_active:
-                    print("\n>>> [MODO ATIVO] O condutor perdeu o controlo do freio! <<<")
+                    print("\n>>> [MODO ATIVO] O condutor perdeu o controle do freio! <<<")
                 else:
                     print("\n>>> [MODO PASSIVO] O condutor recuperou o controlo. <<<")
             except (EOFError, KeyboardInterrupt):
